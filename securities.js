@@ -35,10 +35,12 @@ function parseCsv(csv) {
 
     if (!symbol || !secId) continue;
 
-    // Build exchangeSegment string: NSE_EQ, BSE_EQ, NSE_FNO, etc.
-    let exchangeSegment = `${exch}_${seg}`.toUpperCase();
-    if (exchangeSegment === "NSE_CM") exchangeSegment = "NSE_EQ";
-    if (exchangeSegment === "BSE_CM") exchangeSegment = "BSE_EQ";
+    // SEM_SEGMENT is a single char: E=equity, D=derivatives, C=currency, M/X=commodity
+    const segMap = { E: "EQ", D: "FNO", C: "CURRENCY", M: "COMM", X: "COMM" };
+    const segSuffix = segMap[seg.toUpperCase()] ?? seg;
+    let exchangeSegment = `${exch}_${segSuffix}`.toUpperCase();
+    // MCX equity-like segment
+    if (exchangeSegment === "MCX_EQ") exchangeSegment = "MCX_COMM";
 
     // Prefer NSE equity for plain symbol lookups
     const key = symbol;
