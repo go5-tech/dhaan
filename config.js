@@ -15,7 +15,10 @@ export const config = {
   // ── Risk management ─────────────────────────────────────────────────────────
   risk: {
     maxPositions: 3,            // max concurrent bot-opened positions
-    capitalPerTradePct: 0.02,   // 2% of available funds per trade
+    // Adaptive sizing by confidence — higher conviction = bigger bet
+    capitalPerTradePct: 0.05,   // base 5% (conf 0.70–0.79) → ₹100 on ₹2000
+    capitalPerTradePctMed: 0.10, // 10% for conf 0.80–0.89 → ₹200
+    capitalPerTradePctHigh: 0.15, // 15% for conf ≥ 0.90 → ₹300
     stopLossPct: 0.015,         // 1.5% stop loss from entry
     targetPct: 0.03,            // 3% target from entry (2:1 R:R)
     minConfidence: 0.70,        // minimum Claude confidence to trade

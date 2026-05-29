@@ -26,9 +26,11 @@ function isMarketOpen() {
   return cur >= start && cur <= end;
 }
 
-function calcQty(capital, ltp) {
-  const tradeValue = capital * config.risk.capitalPerTradePct;
-  return Math.max(1, Math.floor(tradeValue / ltp));
+function calcQty(capital, ltp, confidence) {
+  let pct = config.risk.capitalPerTradePct;
+  if (confidence >= 0.90) pct = config.risk.capitalPerTradePctHigh;
+  else if (confidence >= 0.80) pct = config.risk.capitalPerTradePctMed;
+  return Math.max(1, Math.floor((capital * pct) / ltp));
 }
 
 function round2(n) { return Math.round(n * 100) / 100; }
@@ -50,7 +52,7 @@ async function executeTrade(ticker, signal, security) {
 
   // Calculate position size
   const capital = await availableCapital();
-  const qty = calcQty(capital, ltp);
+  const qty = calcQty(capital, ltp, signal.confidence);
 
   const sl = round2(isBuy
     ? ltp * (1 - config.risk.stopLossPct)
