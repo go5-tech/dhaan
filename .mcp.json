@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "dhan-trades": {
+      "command": "node",
+      "args": ["--env-file=/home/devesh/dhaan/.env", "/home/devesh/dhaan/dhan-mcp.js"]
+    }
+  }
+}
